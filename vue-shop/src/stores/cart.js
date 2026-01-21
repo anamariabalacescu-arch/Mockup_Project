@@ -9,7 +9,11 @@ export const useCartStore = defineStore('cart', {
             this.items.push(product)
         },
         removeFromCart(id) {
-            this.items = this.items.filter(p => p.id !== id)
+            const index = this.items.findIndex(p => p.id === id)
+            if (index !== -1) {
+                this.items.splice(index, 1) 
+            }
         }
+
     }
 })
